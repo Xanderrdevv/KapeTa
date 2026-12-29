@@ -43,7 +43,7 @@ export const moreCafes = [
   { id: 'yuris-coffee-roaster-macasandig', name: "Yuri's Coffee Roaster, Macasandig", lat: 8.469210, lng: 124.645557, address: 'Macasandig', facebook: fb('104936857786882'), googlePlaceId: 'ChIJYXN5c3WN_zIR_qTeQoGAw6g' },
   { id: 'lifeline-coffee-brewers', name: 'Lifeline Coffee Brewers', lat: 8.465565, lng: 124.644404, address: 'Tomas Saco Street', facebook: fb('101930869221955'), googlePlaceId: 'ChIJ5RrVyJuN_zIRTLUROViwYEY' },
   { id: 'cafe-zephyra', name: 'Café Zephyra', lat: 8.456741, lng: 124.646882, address: 'Capiz Street, Aluba Subdivision', facebook: fb('636116756252841'), googlePlaceId: 'ChIJJYpJJU6N_zIRKz8jv5tHTA8' },
-  { id: 'bisag-asa-coffee-house', name: 'Bisag-asa Coffee House', address: 'Tibasak Road, Macasandig', googlePlaceId: 'ChIJQWfslRON_zIRZ9GHqx20lWQ' },
+  { id: 'bisag-asa-coffee-house', name: 'Bisag-asa Coffee House', lat: 8.447149, lng: 124.641024, approximate: true, address: 'Riverview Drive, Tibasak, Macasandig', facebook: fb('111223231358655'), googlePlaceId: 'ChIJQWfslRON_zIRZ9GHqx20lWQ' },
   { id: 'cafe-katunga', name: 'Cafe Katunga', lat: 8.450633, lng: 124.645101, address: 'Maandig Avenue', facebook: fb('705417712645665'), googlePlaceId: 'ChIJYTUJcQCN_zIRarO90rLdb1c' },
 
   // Limketkai, Centrio and Lapasan
@@ -62,7 +62,7 @@ export const moreCafes = [
   { id: 'always-coffee', name: 'Always Coffee', lat: 8.484438, lng: 124.638813, address: 'Vamenta Boulevard', googlePlaceId: 'ChIJq6ybVBLz_zIRjS5HcEi4lv4' },
   { id: 'innovative-cuppa-coffee-roaster', name: 'Innovative Cuppa Coffee Roaster', lat: 8.476659, lng: 124.638643, address: 'J. V. Seriña Street', facebook: fb('622842491393398'), googlePlaceId: 'ChIJua3fYADz_zIRmOFQSiCAkQA' },
   { id: 'crazy-macchiato-carmen', name: 'Crazy Macchiato Carmen', lat: 8.476734, lng: 124.636416, address: 'J. V. Seriña Street', facebook: fb('111813900352185'), googlePlaceId: 'ChIJR0fFcADz_zIR-hKay1VVfBc' },
-  { id: 'coffee-on-cafe', name: 'Coffee ON Cafe', address: 'J. V. Seriña Street', googlePlaceId: 'ChIJ_WlXVwDz_zIRF8mzIme5Hxg' },
+  { id: 'coffee-on-cafe', name: 'Coffee ON Cafe', address: 'J. V. Seriña Street, Carmen', facebook: fb('582718454934281'), googlePlaceId: 'ChIJ_WlXVwDz_zIRF8mzIme5Hxg' },
   { id: 'cenare', name: 'Cenare', lat: 8.485159, lng: 124.634426, address: 'Gemilina Street', facebook: fb('114536474964976'), googlePlaceId: 'ChIJn2BBpZHz_zIRAA_G-zZAwG8' },
   { id: 'full-pot-cafe', name: 'Full Pot Cafe', lat: 8.482087, lng: 124.637495, address: 'Yakal Street', facebook: fb('100446412913786'), googlePlaceId: 'ChIJy9QiU1fz_zIRN7CZJyfTC7c' },
   { id: 'the-bike-coffee-marigold', name: 'The Bike Coffee, Marigold', lat: 8.483026, lng: 124.637007, address: 'Marigold Street', googlePlaceId: 'ChIJ2YWjdarz_zIRckBkZ7t8JPE' },
@@ -81,11 +81,11 @@ export const moreCafes = [
   { id: 'calle-85-coffee-house', name: 'Calle 85 Coffee House', lat: 8.499484, lng: 124.622887, address: 'Apovel Subdivision, Bulua', facebook: fb('107647975161751'), googlePlaceId: 'ChIJUViAgHHz_zIR3joTJUaSg5A' },
   { id: '1980-cafe-lounge', name: '1980 Cafe Lounge', lat: 8.499819, lng: 124.622844, address: 'Apovel Subdivision, Bulua', facebook: fb('103872055554105'), googlePlaceId: 'ChIJm4hZqCjz_zIRwHY-WtHIQKA' },
   { id: 'jose-plants-cafe', name: 'Jose Plants + Cafe', lat: 8.504652, lng: 124.622732, address: 'Bulua Highway', facebook: fb('103025218669030'), googlePlaceId: 'ChIJKcjjdEjz_zIRTqKtZAAY9Ik' },
-  { id: 'bliss-beans-cafe', name: 'Bliss Beans Cafe', address: 'Bulua', facebook: fb('851718164688552'), googlePlaceId: 'ChIJpc_HBwDz_zIROfPjL9vusyw' },
+  { id: 'bliss-beans-cafe', name: 'Bliss Beans Cafe', address: 'Zone 7, Tambo, Bulua', facebook: fb('851718164688552'), googlePlaceId: 'ChIJpc_HBwDz_zIROfPjL9vusyw' },
   { id: 'cassiopeia-cafe', name: 'Cassiopeia Cafe', lat: 8.504116, lng: 124.608656, address: 'Zone 7, Bulua', facebook: fb('104203028394695'), googlePlaceId: 'ChIJxcu3fXTz_zIR0-ioaOp-RFg' },
   { id: 'seattles-best-coffee-bulua', name: "Seattle's Best Coffee Bulua", address: 'Bulua', facebook: fb('1049268641593862'), googlePlaceId: 'ChIJLfK6GwDz_zIRn4kBI4mcl40' },
   { id: 'dunkin-bulua-bus-terminal', name: "Dunkin' Bulua Bus Terminal", lat: 8.512297, lng: 124.624100, address: 'Bulua Bus Terminal', facebook: fb('679791645722463'), googlePlaceId: 'ChIJAWWdJaHz_zIRhc-KbALaoWQ' },
-  { id: 'cafein-cagayan-de-oro', name: 'Cafein Cagayan de Oro', address: 'Iponan', googlePlaceId: 'ChIJ2U6LcADz_zIRROB9vgqI_MA' },
+  { id: 'cafein-cagayan-de-oro', name: 'Cafein Cagayan de Oro', address: 'Zone 2, Tambo, Colanda, Iponan', facebook: fb('393755537158642'), googlePlaceId: 'ChIJ2U6LcADz_zIRROB9vgqI_MA' },
   { id: 'dongee-co', name: 'Dongee&Co.', address: 'Macapagal Drive', googlePlaceId: 'ChIJ6ecoNADz_zIRqQBTi0m06Ac' },
 
   // Uptown and Balulang
@@ -97,19 +97,19 @@ export const moreCafes = [
   { id: 'nice-day-cafe-uptown', name: 'Nice Day Café Uptown', lat: 8.458030, lng: 124.624282, approximate: true, address: 'Uptown', facebook: fb('106595755859805'), googlePlaceId: 'ChIJYVB03pSN_zIRyJlR4cLWqv0' },
   { id: 'cafe-nirvana', name: 'Café Nirvana', lat: 8.457473, lng: 124.621471, address: 'Las Ramblas, Pueblo de Oro', facebook: fb('103810501853991'), googlePlaceId: 'ChIJvXaArsON_zIRf9VGjwSy4eY' },
   { id: 'virgo-coffee-roasters', name: 'Virgo Coffee Roasters', lat: 8.457033, lng: 124.620060, address: 'Atlantic Street', facebook: fb('1179877571864835'), googlePlaceId: 'ChIJORxzQgCN_zIRzbjnzHrV5bA' },
-  { id: 'kinlove-flowers-coffee', name: 'KinLove Flowers + Coffee', address: 'Regatta Boulevard, Pueblo de Oro', googlePlaceId: 'ChIJO6hCLNmN_zIR0Fopy21BUpI' },
+  { id: 'kinlove-flowers-coffee', name: 'KinLove Flowers + Coffee', address: 'Regatta Boulevard, Pueblo de Oro', facebook: fb('368891513688498'), googlePlaceId: 'ChIJO6hCLNmN_zIR0Fopy21BUpI' },
   { id: 'bean-park-cafe-uptown', name: 'Bean Park Café Uptown', address: 'Regatta Boulevard', googlePlaceId: 'ChIJV1TUXGaN_zIRvU1Rds0tZ8E' },
   { id: 'grae-coffee-uptown', name: 'Graé Coffee Uptown', lat: 8.454165, lng: 124.622286, approximate: true, address: 'Commerce Street', facebook: fb('grae.coffee'), googlePlaceId: 'ChIJ4TDeKgCN_zIR83hHUEpFd_Q' },
   { id: 'bean-stoked', name: 'Bean Stoked', lat: 8.454220, lng: 124.623343, address: 'Trade Street', facebook: fb('107404395690105'), googlePlaceId: 'ChIJR7IzCGCN_zIRYYqY8p0BW4I' },
   { id: 'sharmaines-cakes-pastries-uptown', name: "Sharmaine's Cakes & Pastries Uptown", address: 'Trade Street', googlePlaceId: 'ChIJozvemBaN_zIRLltsA4oIWS4' },
   { id: 'una-mela-uptown', name: 'Una Mela Uptown', lat: 8.451053, lng: 124.622764, address: 'Masterson Avenue', facebook: fb('101153399101196'), googlePlaceId: 'ChIJQcGKEtKN_zIRDxcSMSU4LXk' },
   { id: 'mau-cha-uptown', name: 'Mau Cha Uptown', lat: 8.448551, lng: 124.622405, approximate: true, address: 'Masterson Avenue', googlePlaceId: 'ChIJsbnm0l6N_zIRCgAO5lqB9ls' },
-  { id: 'crumbcoat-uptown', name: 'Crumbcoat Uptown', address: 'Upper Balulang', facebook: fb('CrumbcoatCafeCDO'), googlePlaceId: 'ChIJv9W1_-2N_zIRtgRHaZi2hRw' },
+  { id: 'crumbcoat-uptown', name: 'Crumbcoat Uptown', address: 'Upper Balulang', googlePlaceId: 'ChIJv9W1_-2N_zIRtgRHaZi2hRw' },
   { id: 'ten-thirty', name: 'Ten Thirty', lat: 8.447253, lng: 124.621750, address: 'Masterson Avenue, Upper Balulang', facebook: fb('1013204481886689'), googlePlaceId: 'ChIJpwRTFP6N_zIRKE9sdQPAb5k' },
   { id: 'fukuro-uptown-central', name: 'Fukuro Uptown Central', address: 'Masterson Avenue', facebook: fb('fukuro.cdo'), googlePlaceId: 'ChIJ4-PuOQCN_zIRrokbgzaS18U' },
   { id: 'ashley-cafe-uptown', name: 'Ashley Cafe Uptown', lat: 8.431992, lng: 124.617963, address: 'Masterson Avenue, Lumbia', facebook: fb('107272754923743'), googlePlaceId: 'ChIJu5h1Ui6N_zIRaT3dxKtXvPo' },
   { id: 'cafe-alindanaw', name: 'Cafe Alindanaw', lat: 8.445125, lng: 124.633776, approximate: true, address: 'Villa Nena, Balulang', googlePlaceId: 'ChIJUdTeCmjz_zIRLHpqkyiX9c4' },
-  { id: 'vermont-cafe-resort', name: 'Vermont Cafe & Resort', address: 'Balulang', googlePlaceId: 'ChIJ6WIDxIqN_zIR_IU-xIU3zNU' },
+  { id: 'vermont-cafe-resort', name: 'Vermont Cafe & Resort', address: 'Ilaya Street, Balulang', facebook: fb('243688582161389'), googlePlaceId: 'ChIJ6WIDxIqN_zIR_IU-xIU3zNU' },
 
   // Hills and overlooking
   { id: 'the-rabbit-hole', name: 'The Rabbit Hole', lat: 8.466223, lng: 124.657043, address: 'Bolonsiri Road, Camaman-an', facebook: fb('277275669462209'), googlePlaceId: 'ChIJT8NOE5KN_zIRUwi6RxRw3nY' },
@@ -118,10 +118,10 @@ export const moreCafes = [
   { id: 'hulak-cafe', name: 'Hulak Cafe', address: 'Subida, South Diversion Road, Taguanao, Indahag', googlePlaceId: 'ChIJFxUk9FSN_zIRA8YGzRwvm28' },
   { id: 'romana-cafe', name: 'Skye 88 (formerly Romana Cafe)', lat: 8.422690, lng: 124.656930, approximate: true, address: 'Amaya View, Indahag', googlePlaceId: 'ChIJcd5BTm6N_zIRmTBE25Kuxz0' },
   { id: 'hugo-skye-lounge', name: 'Hugo Skye Lounge', lat: 8.423614, lng: 124.656082, approximate: true, address: 'Sierra del Oro, Indahag', facebook: fb('186516101403474'), googlePlaceId: 'ChIJy-4907GN_zIRFWWXk-ukWpM' },
-  { id: 'mjn-farm-and-cafe', name: 'MJN Farm and Cafe', address: 'Zone 6', facebook: fb('mjnfarmandcafecdo'), googlePlaceId: 'ChIJgWR384uL_zIRoMiLGNbLDIo' },
+  { id: 'mjn-farm-and-cafe', name: 'MJN Farm and Cafe', address: 'Zone 6, Baikingon', facebook: fb('mjnfarmandcafecdo'), googlePlaceId: 'ChIJgWR384uL_zIRoMiLGNbLDIo' },
 
   // Gusa, Cugman, Agusan, Puerto and Bugo
-  { id: 'coastalbay-cafe', name: 'CoastalBay Cafe', address: 'Coastal Road', facebook: fb('630690153455542'), googlePlaceId: 'ChIJ0XQzKQDz_zIRkeLNG4fAaIg' },
+  { id: 'coastalbay-cafe', name: 'CoastalBay Cafe', address: 'Coastal Road, Purok 6, Gusa', facebook: fb('630690153455542'), googlePlaceId: 'ChIJ0XQzKQDz_zIRkeLNG4fAaIg' },
   { id: 'bai-coffee-shop', name: 'Bai coffee+shop', address: 'Zone 3, Cugman', googlePlaceId: 'ChIJO2urD13t_zIRkaDOGfNjjTo' },
   { id: 'brew-avenue-cafe', name: 'Brew Avenue Cafe', lat: 8.493012, lng: 124.743431, address: 'Zone 4 Sarat, Agusan', facebook: fb('105532464344110'), googlePlaceId: 'ChIJX_LaasDt_zIRXBHJdmKlxB0' },
   { id: 'pour-over-cafe', name: 'Pour Over Cafe', lat: 8.500678, lng: 124.750013, address: 'National Highway, Puerto', facebook: fb('368500796349140'), googlePlaceId: 'ChIJfeIfRgDt_zIRMfaNMe0oIK4' },
