@@ -52,7 +52,6 @@ ul {
   background: var(--coffee);
   color: #fff;
   border-radius: 6px 20px 20px 20px;
-  pointer-events: none;
 }
 
 .brand h1 {
@@ -62,8 +61,20 @@ ul {
   color: var(--gold);
 }
 
-.brand p {
-  font-size: 0.875rem;
+.brand button {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.brand button:focus-visible {
+  outline-color: var(--gold);
 }
 
 .osm-credit {
@@ -126,6 +137,10 @@ ul {
   background: var(--gold);
   color: var(--coffee);
   border-color: var(--coffee);
+}
+
+.pin-closed .pin-shape {
+  background: #6f7a76;
 }
 
 /* Cafe card: a bottom sheet on phones */
@@ -217,6 +232,12 @@ ul {
   color: var(--muted);
 }
 
+.status-note {
+  margin-top: 8px;
+  color: #a3260f;
+  font-weight: 600;
+}
+
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -240,6 +261,108 @@ ul {
 .button-main {
   background: var(--river);
   color: #fff;
+}
+
+.unpinned-note {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* Cafe list */
+
+.list-panel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--paper);
+}
+
+.list-top {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.list-top h2 {
+  font-size: 1.625rem;
+}
+
+.list-close {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--river);
+  border-radius: 12px;
+  background: none;
+  color: var(--river);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.list-top label {
+  grid-column: 1 / -1;
+  margin: 10px 0 4px;
+}
+
+.list-top input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+}
+
+.list-panel ul {
+  list-style: none;
+}
+
+.list-panel li button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-panel li button:hover {
+  background: #eef3f1;
+}
+
+.list-panel li button:focus-visible {
+  outline-offset: -3px;
+}
+
+.list-panel li b {
+  font-size: 1.0625rem;
+}
+
+.list-panel li span {
+  color: var(--muted);
+}
+
+.list-panel li em {
+  color: #a3260f;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.list-empty {
+  padding: 20px;
 }
 
 /* Reviews */
@@ -320,6 +443,12 @@ ul {
 /* Tablets and computers: the card sits on the left */
 
 @media (min-width: 720px) {
+  .list-panel {
+    right: auto;
+    width: 420px;
+    box-shadow: 4px 0 24px rgb(29 38 35 / 0.28);
+  }
+
   .card {
     inset: 96px auto auto 12px;
     width: 380px;

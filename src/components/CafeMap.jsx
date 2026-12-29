@@ -12,9 +12,9 @@ const cupSvg = `
   </svg>`
 
 // Leaflet pins are plain HTML, so the icon is a string instead of JSX.
-function makeIcon(size, isSelected) {
+function makeIcon(size, className) {
   return L.divIcon({
-    className: isSelected ? 'pin pin-selected' : 'pin',
+    className,
     html: `<span class="pin-shape">${cupSvg}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size * 1.15], // the tip of the pin sits on the cafe
@@ -22,9 +22,18 @@ function makeIcon(size, isSelected) {
 }
 
 const icons = {
-  small: makeIcon(28, false),
-  normal: makeIcon(38, false),
-  selected: makeIcon(50, true),
+  small: makeIcon(28, 'pin'),
+  normal: makeIcon(38, 'pin'),
+  smallClosed: makeIcon(28, 'pin pin-closed'),
+  normalClosed: makeIcon(38, 'pin pin-closed'),
+  selected: makeIcon(50, 'pin pin-selected'),
+}
+
+function chooseIcon(cafe, isSelected, zoom) {
+  if (isSelected) return icons.selected
+  const isSmall = zoom < 15
+  if (cafe.status === 'closed') return isSmall ? icons.smallClosed : icons.normalClosed
+  return isSmall ? icons.small : icons.normal
 }
 
 function Pins({ cafes, selectedCafe, onSelect }) {
@@ -38,7 +47,7 @@ function Pins({ cafes, selectedCafe, onSelect }) {
 
   // Move the chosen pin into the part of the map the card doesn't cover.
   useEffect(() => {
-    if (!selectedCafe) return
+    if (!selectedCafe?.lat) return
     const targetZoom = Math.max(map.getZoom(), 16)
     const isWide = window.matchMedia('(min-width: 720px)').matches
     const { x: width, y: height } = map.getSize()
@@ -50,12 +59,11 @@ function Pins({ cafes, selectedCafe, onSelect }) {
 
   return cafes.map((cafe) => {
     const isSelected = cafe.id === selectedCafe?.id
-    const icon = isSelected ? icons.selected : zoom < 15 ? icons.small : icons.normal
     return (
       <Marker
         key={cafe.id}
         position={[cafe.lat, cafe.lng]}
-        icon={icon}
+        icon={chooseIcon(cafe, isSelected, zoom)}
         title={cafe.name}
         alt={cafe.name}
         zIndexOffset={isSelected ? 1000 : 0}

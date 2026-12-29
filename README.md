@@ -22,9 +22,11 @@ To try it on your phone, connect the phone to the same Wi-Fi, run `npm run dev -
 | File | What it does |
 |---|---|
 | `src/data/cafes.js` | The list of cafes. Add or edit cafes here |
+| `src/data/moreCafes.js` | More cafes, with approximate pins or no pin yet |
 | `src/data/sampleReviews.js` | Sample ratings (not real reviews) |
 | `src/components/CafeMap.jsx` | The map and coffee pins |
 | `src/components/CafeCard.jsx` | The card that opens when you tap a pin |
+| `src/components/CafeList.jsx` | The searchable list of all cafes |
 | `src/components/CafePhoto.jsx` | The cafe photo, or a drawing if there is none |
 | `src/components/Reviews.jsx` | The review section |
 | `src/index.css` | All styles and colors |
@@ -36,28 +38,19 @@ To try it on your phone, connect the phone to the same Wi-Fi, run `npm run dev -
 
 Use photos you took yourself, or ask the cafe for permission.
 
-## Cafes still to add
+## Cafe data
 
-These were found on other websites but have no coordinates yet. Check that each one is still open.
+- `cafes.js`: cafes with a pin on the map.
+- `moreCafes.js`: cafes that were not on OpenStreetMap. Some have an approximate pin, the rest only show in the list. The file explains how to fix or add a pin.
 
-- Cafe Doppio, Tiano-Macahambus Street
-- The Coffee Space, 4C's Bricks Building, Golden Glow Commercial, Pueblo de Oro
-- Hatag Cafe and Roastery, Xavier Heights Subdivision
-- Bowerbird Coffee, 62 Justo Ramonal Street
-- Missy Bon Bon Breadshop, Rosario Limketkai Avenue
-- Bean Park Cafe, 147 Fernandez Street
-- Hey Brew CDO, Corrales-Fernandez Street
-- Candy's Cafe and Restaurant, Claro M. Recto Avenue
-- The Bike Coffee, Dandelion Street
-- MaiChurros Cafe, 48 Don Apolinar Velez Street
-- Mau Cha milk tea+cafe, Corrales-T. Chavez Street
-- Caffé La Tea, Hayes Street
-- MJN Farm and Cafe, Zone 6
-- Brew Avenue Cafe, Zone 4 Sarat, Agusan
-- Cafe Perhaps, Graé, Crumbcoat Cafe (address needed)
+KapeTa lists cafe spots even if they closed. Set `status` to `'closed'`, `'temporary'` or `'unconfirmed'` to show a notice. Closed cafes get a grey pin.
+
+Get coordinates from OpenStreetMap, not Google Maps. Google's terms don't allow copying its coordinates into another map.
 
 ## Credits
 
 Map and cafe data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. Keep the credit on the map visible.
+
+Exact pins for many cafes and their Facebook pages come from the [Overture Maps Foundation](https://overturemaps.org) December 2026 places data ([CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) and Apache 2.0).
 
 OpenStreetMap's free map images are meant for light use. A class project is fine. If the app gets many users, switch to another map image provider in `CafeMap.jsx`.

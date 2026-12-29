@@ -2,12 +2,23 @@ import { useEffect, useRef } from 'react'
 import CafePhoto from './CafePhoto.jsx'
 import Reviews from './Reviews.jsx'
 
+const statusNotes = {
+  closed: 'Reported permanently closed.',
+  temporary: 'Reported temporarily closed. Check before you go.',
+  unconfirmed: 'Not confirmed yet. Check before you go.',
+}
+
 function googleMapsUrl(cafe) {
-  // Search by name when we know the street. Otherwise open the exact point.
-  const query = cafe.address
-    ? `${cafe.name}, ${cafe.address}, Cagayan de Oro`
-    : `${cafe.lat},${cafe.lng}`
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+  // Open the cafe's own Google Maps page if we have it.
+  // Next best is the exact point. We never search by name, because that can
+  // open the wrong business. With neither, the card has no Google Maps button.
+  if (cafe.googleMaps) return cafe.googleMaps
+  if (cafe.googlePlaceId) {
+    const name = encodeURIComponent(`${cafe.name}, Cagayan de Oro`)
+    return `https://www.google.com/maps/search/?api=1&query=${name}&query_place_id=${cafe.googlePlaceId}`
+  }
+  if (cafe.lat && !cafe.approximate) return `https://www.google.com/maps/search/?api=1&query=${cafe.lat},${cafe.lng}`
+  return null
 }
 
 function facebookUrl(cafe) {
@@ -17,6 +28,8 @@ function facebookUrl(cafe) {
 
 export default function CafeCard({ cafe, onClose }) {
   const closeButton = useRef(null)
+  const mapsUrl = googleMapsUrl(cafe)
+  const hasGooglePage = Boolean(cafe.googleMaps || cafe.googlePlaceId)
 
   useEffect(() => {
     closeButton.current?.focus({ preventScroll: true })
@@ -44,12 +57,25 @@ export default function CafeCard({ cafe, onClose }) {
           <address>
             {cafe.address ? `${cafe.address}, Cagayan de Oro` : 'Cagayan de Oro. Street not listed yet.'}
           </address>
+          {cafe.status && <p className="status-note">{statusNotes[cafe.status]}</p>}
+          {cafe.approximate && (
+            <p className="unpinned-note">
+              Approximate pin. {hasGooglePage ? 'Open Google Maps for the exact spot.' : 'Ask on Facebook for the exact spot.'}
+            </p>
+          )}
+          {!cafe.lat && (
+            <p className="unpinned-note">
+              No pin on our map yet. {mapsUrl ? 'Use Google Maps to find it.' : 'Ask on Facebook for directions.'}
+            </p>
+          )}
           {cafe.hours && <p className="hours">{cafe.hours}</p>}
 
           <div className="actions">
-            <a className="button button-main" href={googleMapsUrl(cafe)} target="_blank" rel="noreferrer">
-              Google Maps
-            </a>
+            {mapsUrl && (
+              <a className="button button-main" href={mapsUrl} target="_blank" rel="noreferrer">
+                Google Maps
+              </a>
+            )}
             <a className="button" href={facebookUrl(cafe)} target="_blank" rel="noreferrer">
               {cafe.facebook ? 'Facebook' : 'Find on Facebook'}
             </a>
